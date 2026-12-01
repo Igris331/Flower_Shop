@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiora Blossoms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- 
+  Test1
+
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"> 
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hero-bg">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="#top">Fiora Blossoms</a>
+        <ul>
+          <li><a href="#popular">Popular</a></li>
+          <li><a href="#flowers">All flowers</a></li>
+          <li><a href="#visit">Visit us</a></li>
+        </ul>
+      </nav>
+
+      <header class="hero" id="top">
+        <small>Fresh bouquets, made by hand</small>
+        
+        <h1 aria-label="Fiora Blossoms">
+          Fi<svg class="o-flower" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#F4A9B8">
+              <ellipse cx="50" cy="22" rx="13" ry="22"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(45 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(90 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(135 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(180 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(225 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(270 50 50)"/>
+              <ellipse cx="50" cy="22" rx="13" ry="22" transform="rotate(315 50 50)"/>
+            </g>
+            <circle cx="50" cy="50" r="13" fill="#FFFBE6"/>
+            <circle cx="50" cy="50" r="6" fill="#728359"/>
+          </svg>ra <i>Blossoms</i>
+        </h1>
+        <div class="cluster" id="cluster" aria-hidden="true"></div>
+        <p>Scan, browse, and pick your favourite. Tell us the name at the counter and we'll wrap it for you.</p>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="popular">
+      <div class="head"><h2>Popular bouquets</h2></div>
+      <div class="grid" id="popularGrid"></div>
+    </section>
+
+    <section>
+      <div class="about">
+        <div>
+          <h2>About our flower shop</h2>
+          <p>We are a small team that loves flowers. Every bouquet is arranged fresh each morning, from simple single-stem bunches to wedding bouquets and gift arrangements.</p>
+        </div>
+        <div class="art" id="aboutArt" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="flowers">
+      <div class="head">
+        <h2>Our flowers and prices</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="visit">
+      <div class="contact">
+        <div><h3>Visit us</h3><p>Abo Mekanisa</p></div>
+        <div><h3>Call or text</h3><p>+251 901 143 520</p><p>+251 911 100 020</p></div>
+        <div><h3>Opening hours</h3><p>Mon to Sat, 8:00 to 19:00</p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Fiora Blossoms</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

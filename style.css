@@ -1,0 +1,333 @@
+:root{
+    --strawberry:#FFFBE6;
+    --strawberry-light:#FFB2C5;
+    --strawberry-pale:#FFF6F8;
+    --matcha:#728359;
+    --matcha-dark:#606F49;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'DM Sans',system-ui,sans-serif;
+    --script: 'Oleo Script Swash Caps', 'Frawunces', Georgia, serif;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:70px;
+}
+
+body{
+    background:var(--strawberry);
+    color:var(--matcha-dark);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+}
+
+a{
+    color:inherit;
+}
+
+:focus-visible{
+    outline:2px solid var(--matcha);outline-offset:3px
+}
+
+.wrap {
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 22px
+}
+
+/* top bar */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+
+    
+    background: var(--strawberry);
+    border-radius: 99px;
+    padding: 12px 26px;
+}
+
+.logo{
+    font-family:var(--serif);
+    font-style:normal;
+    font-size:1.7rem;
+    
+}
+
+nav ul{
+    display:flex;
+    gap:22px;
+    list-style:none;
+    padding:0;
+    font-size:.92rem
+}
+
+nav a{
+    text-decoration:none
+
+}
+nav a:hover{
+    text-decoration:underline;
+    text-underline-offset:4px
+}
+
+/*the flower in Fiora*/
+.o-flower {
+    width: .78em;
+    height: .78em;
+    vertical-align: -.02em;
+    margin: 0 .02em;
+}
+
+
+/* hero */
+.hero-bg{
+    position: relative;
+    isolation: isolate;
+    padding: 20px 0 110px;
+}
+
+.hero-bg::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(
+        90deg,
+        #FFD3DE 0 44px,
+        #7FA35C 44px 98px
+    );
+
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+
+}
+
+.hero{
+    background: var(--strawberry);
+    border-radius: 34px;
+    margin: 26px 0 0;
+    padding: 40px 22px 60px;
+    text-align:center;
+}
+
+.hero small{
+    display:block;
+    font-size:.9rem;
+    margin-bottom:6px;
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.hero h1{
+    font-family:var(--serif);
+    font-weight:500;
+    color:var(--matcha);
+    font-size:clamp(3.4rem,13vw,8.5rem);
+    line-height:.95;
+    letter-spacing:-.02em;
+
+    font-style: normal;
+    font-weight: 700;
+}
+
+.hero h1 i{
+    font-weight:600
+}
+
+.cluster{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    margin-top:-18px
+}
+
+.cluster svg{
+    margin:0 -22px;
+    filter:drop-shadow(0 10px 14px rgba(131,143,88,.25))
+}
+
+.cluster svg:nth-child(2){
+    width:min(44vw,260px);
+    z-index:2
+}
+
+.cluster svg:nth-child(1),.cluster svg:nth-child(3){
+    width:min(34vw,190px)
+}
+
+.hero p{
+    max-width:420px;
+    margin:26px auto 0
+}
+
+/* sections */
+
+section{
+    padding:56px 0
+}
+
+h2{
+    font-family:var(--serif);
+    font-weight:500;
+    color:var(--matcha);
+    font-size:clamp(2rem,5vw,2.8rem);
+    line-height:1.1;
+}
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:26px
+}
+
+/* filter buttons */
+
+.chips{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap
+}
+
+.chip{
+    font:inherit;
+    font-size:.88rem;
+    padding:7px 16px;
+    border-radius:99px;
+    border:1.5px solid var(--matcha);
+    background:transparent;
+    color:var(--matcha-dark);
+    cursor:pointer;
+}
+
+.chip[aria-pressed="true"]{
+    background:var(--matcha);
+    color:var(--strawberry-pale)
+}
+
+/* cards */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:22px
+}
+
+.card{
+    background:var(--strawberry-light);
+    border-radius:26px;
+    padding:14px 14px 20px;
+    position:relative
+}
+
+.art{
+    aspect-ratio:1;
+    border-radius:18px;
+    background:var(--strawberry-pale);
+    display:grid;
+    place-items:center;
+    overflow:hidden
+}
+
+.art svg{
+    width:78%
+}
+
+.badge{
+    position:absolute;
+    top:22px;
+    left:22px;
+    background:var(--matcha);
+    color:var(--strawberry-pale);
+    font-size:.75rem;
+    font-weight:600;
+    padding:3px 11px;
+    border-radius:99px;
+}
+
+.card h3{
+    font-family:var(--serif);
+    font-size:1.45rem;
+    font-weight:600;
+    line-height:1.15;
+    margin:14px 6px 2px;
+    color:var(--matcha)
+}
+
+.card p{
+    font-size:.86rem;
+    margin:0 6px
+}
+
+.price{
+    margin:10px 6px 0;
+    font-weight:600;
+    font-size:1.02rem
+}
+
+/* about */
+.about{
+    background:var(--strawberry-light);
+    border-radius:34px;
+    padding:clamp(28px,6vw,60px);
+    display:grid;
+    gap:30px;
+    grid-template-columns:1.2fr 1fr;
+    align-items:center;
+}
+
+.about p{
+    margin-top:14px;
+    max-width:46ch
+}
+
+.about .art{
+    aspect-ratio:4/3;
+    background:var(--strawberry-pale)
+}
+
+@media(max-width:720px){
+    .about{grid-template-columns:1fr}
+    nav ul{gap:14px}
+}
+
+/* contact + footer */
+.contact{
+    display:grid;
+    gap:26px;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr))
+}
+
+.contact h3{
+    font-family:var(--serif);
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--matcha)
+}
+
+footer{
+    background:var(--strawberry-light);
+    color:var(--matcha);
+    text-align:center;
+    padding:28px 22px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.3rem;
+}
+
+/* small entrance animation for the hero flowers */
+@media(prefers-reduced-motion:no-preference){
+    .cluster svg{animation:rise .9s ease-out both}
+    .cluster svg:nth-child(1){animation-delay:.15s}
+    .cluster svg:nth-child(3){animation-delay:.3s}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
