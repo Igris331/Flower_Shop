@@ -34,8 +34,7 @@ a{
 }
 
 :focus-visible{
-    outline:2px solid var(--matcha);
-    outline-offset:3px
+    outline:2px solid var(--matcha);outline-offset:3px
 }
 
 .wrap {
@@ -152,8 +151,7 @@ nav a:hover{
     z-index:2
 }
 
-.cluster svg:nth-child(1),
-.cluster svg:nth-child(3){
+.cluster svg:nth-child(1),.cluster svg:nth-child(3){
     width:min(34vw,190px)
 }
 
@@ -162,6 +160,7 @@ nav a:hover{
     margin:26px auto 0
 }
 
+/* sections */
 section{
     padding:56px 0
 }
@@ -180,6 +179,34 @@ h2{
     align-items:end;gap:16px;
     flex-wrap:wrap;
     margin-bottom:26px
+}
+
+/* note about the photos */
+.note{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    max-width:760px;
+    margin:-6px 0 28px;
+    padding:16px 22px;
+    background:var(--strawberry-pale);
+    border:1.5px dashed var(--matcha);
+    border-radius:22px;
+    font-size:.92rem;
+}
+
+.note svg{
+    flex:none;
+    width:28px;
+    height:28px;
+    margin-top:2px;
+}
+
+.note strong{
+    font-family:var(--serif);
+    font-size:1.1rem;
+    font-weight:600;
+    color:var(--matcha);
 }
 
 /* filter buttons */
@@ -213,6 +240,8 @@ h2{
 }
 
 .card{
+    display:flex;
+    flex-direction:column;
     background:var(--strawberry-light);
     border-radius:26px;
     padding:14px 14px 20px;
@@ -220,7 +249,7 @@ h2{
 }
 
 .art{
-    aspect-ratio:1;
+    aspect-ratio:4/5;
     border-radius:18px;
     background:var(--strawberry-pale);
     display:grid;
@@ -230,6 +259,14 @@ h2{
 
 .art svg{
     width:78%
+}
+
+.art img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding: 10px;
 }
 
 .badge{
@@ -259,13 +296,40 @@ h2{
 
 .card p{
     font-size:.86rem;
-    margin:0 6px
+    margin:0 6px;
+    flex:1;                    /* pushes the Contact button to the bottom of every card */
 }
 
 .price{
     margin:10px 6px 0;
     font-weight:600;
     font-size:1.02rem
+}
+
+/* Contact (Telegram) button */
+.contact-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:14px 6px 0;
+    padding:10px 16px;
+    border-radius:99px;
+    background:var(--matcha-dark);
+    color:var(--strawberry-pale);
+    font-size:.9rem;
+    font-weight:600;
+    text-decoration:none;
+    transition:background .2s, transform .2s;
+}
+
+.contact-btn:hover{
+    background:var(--xmas-red);
+    transform:translateY(-1px);
+}
+
+.contact-btn:focus-visible{
+    outline-color:var(--xmas-red);
 }
 
 /* about */
@@ -284,9 +348,21 @@ h2{
     max-width:46ch
 }
 
+/* added display - overflow*/
 .about .art{
     aspect-ratio:4/3;
-    background:var(--strawberry-pale)
+    background:var(--strawberry-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.about .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 @media(max-width:720px){
@@ -306,6 +382,11 @@ h2{
     font-size:1.5rem;
     font-weight:600;
     color:var(--matcha)
+}
+
+.contact a{
+    font-weight:600;
+    text-underline-offset:4px;
 }
 
 footer{

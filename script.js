@@ -1,23 +1,54 @@
 const CURRENCY = 'Br';
 
-const products = [
-  /* Christmas specials (change names, prices and descriptions to match what you really sell) */
-  {name:'Winter Rose Bouquet',  cat:'Christmas',      price:3000, desc:'Red and white roses with fresh pine sprigs.', tag:'XMAS', pop:true, colors:['#D6455D','#F9D1D9','#FFFFFF']},
-  {name:'Poinsettia Pot',       cat:'Christmas',      price:2400, desc:'The classic festive plant, ready to gift.', tag:'XMAS', colors:['#D6455D','#E96F90','#FFF4F6']},
-  {name:'Christmas Table Posy', cat:'Christmas',      price:2600, desc:'A small centrepiece in red, white and green.', tag:'XMAS', colors:['#FFFFFF','#D6455D','#F9D1D9']},
+/* TELEGRAM
+   if the account is @fiora_flowers, write 'fiora_flowers') */
+const TELEGRAM_USERNAME = 'Winternight16';
 
-  {name:'Rose & Alstroemeria', cat:'Mixed bouquets', price:2500, desc:'Soft roses with alstroemeria and eustoma.', tag:'BEST', pop:true, colors:['#F4A9B8','#F9D1D9','#FFFFFF']},
-  {name:'Blush Garden Roses',  cat:'Single flower',  price:2000, desc:'White and pink spray roses in kraft paper.', pop:true, colors:['#F9D1D9','#EE8FA3','#FFF4F6']},
-  {name:'Eustoma & Eucalyptus',cat:'Mixed bouquets', price:2800, desc:'Airy eustoma with fresh eucalyptus leaves.', tag:'NEW', pop:true, colors:['#FFFFFF','#F6B8C6','#E887A0']},
-  {name:'Pink Tulips',         cat:'Single flower',  price:1800, desc:'Ten tulips tied with a ribbon.', colors:['#F28FA8','#F9D1D9','#FFFFFF']},
-  {name:'Peony Dream',         cat:'Single flower',  price:3200, desc:'Full, fragrant peonies, seasonal.', colors:['#E96F90','#F4A9B8','#F9D1D9']},
-  {name:'Pastel Basket',       cat:'Arrangements',   price:3500, desc:'Mixed flowers in a small woven basket.', colors:['#F9D1D9','#FFFFFF','#EE8FA3']},
-  {name:'Gift Box Bloom',      cat:'Arrangements',   price:2900, desc:'Neat flower box, ready to give.', colors:['#F4A9B8','#FFF4F6','#E887A0']},
-  {name:'Bridal Bouquet',      cat:'Weddings',       price:5500, desc:'Hand-tied bouquet made for your day.', tag:'BEST', colors:['#FFFFFF','#F9D1D9','#F4A9B8']},
-  {name:'Bridesmaid Posy',     cat:'Weddings',       price:2200, desc:'A small matching bouquet.', colors:['#F9D1D9','#FFFFFF','#EE8FA3']}
+/* PRODUCTS
+   price = left out for now. 
+           When price known, add price:2500  and it will show on the card automatically. */
+
+const products = [
+  /* Christmas specials */
+  {img:22, name:"Christmas Wine Hatbox",       cat:'Christmas', tag:'XMAS', desc:"Fresh pine, cinnamon sticks, gold baubles and a bottle of red wine in a black hatbox. The holidays, ready to hand over."},
+  {img:23, name:"Plaid Bow Christmas Basket",  cat:'Christmas', tag:'XMAS', desc:"A wicker basket with a big plaid bow, bubbly, sweet treats and red berries. Cosy, festive and totally giftable."},
+  {img:24, name:"Holiday Treat Basket",        cat:'Christmas', tag:'XMAS', desc:"Wrapped in clear cellophane with a red bow, pine sprigs and festive goodies. Opening it feels like Christmas morning."},
+  {img:25, name:"Cosy Night In Basket",        cat:'Christmas', tag:'XMAS', desc:"Candle, fluffy socks, hot cocoa, a journal and chocolates, tied with a velvet bow. For someone who deserves a break."},
+  {img:26, name:"Bubbly & Bow Basket",         cat:'Christmas', tag:'XMAS', desc:"Sparkling wine, two glasses, a Santa cookie and a huge plaid bow. Made for a toast."},
+
+  /* Mixed bouquets */
+  {img:11, name:"Rose Garden Dome",            cat:'Mixed bouquets', tag:'BEST', pop:true, desc:"Fuchsia, blush and cream roses packed into one lush dome. Full, bold and impossible to ignore."},
+  {img:1,  name:"Pink Cloud Roses",            cat:'Mixed bouquets', desc:"Hot pink and soft pink roses with baby's breath in a frilly wrap. Sweet and fierce at the same time."},
+  {img:5,  name:"Lavender Eucalyptus Bouquet", cat:'Mixed bouquets', desc:"Lilac roses and fresh eucalyptus in lavender paper. Calm, dreamy and a little bit different."},
+  {img:8,  name:"Garden Party Bouquet",        cat:'Mixed bouquets', desc:"Hot pink and cream roses with fluffy stock flowers in blush paper. Wild, full and a lot of fun to make."},
+  {img:9,  name:"Pink Power Bouquet",          cat:'Mixed bouquets', desc:"Deep pink roses and carnations in one giant dome. Loud, proud and made to be noticed."},
+  {img:10, name:"Berry & Cream Roses",         cat:'Mixed bouquets', desc:"Burgundy, pink and cream roses in a soft white wrap. Rich colours with a sweet finish."},
+  {img:12, name:"Fire & Gold Roses",           cat:'Mixed bouquets', desc:"Deep red and golden roses in a bold orange wrap. Warm, fiery and full of energy."},
+  {img:13, name:"Rainbow Rose Mix",            cat:'Mixed bouquets', desc:"Orange, pink and yellow roses with tiny blue flowers and fresh greens. Pure colour, pure joy."},
+  {img:19, name:"Coral Carnations & Eucalyptus", cat:'Mixed bouquets', desc:"Coral-pink carnations with fresh eucalyptus in peach and cream paper. Bright, textured and fresh."},
+
+  /* Single flower */
+  {img:27, name:"Red Velvet Roses",            cat:'Single flower', tag:'BEST', pop:true, desc:"Deep red roses with a halo of baby's breath. A classic with a little fire in it."},
+  {img:3,  name:"Snow Roses",                  cat:'Single flower', pop:true, desc:"Creamy white roses wrapped in a cloud of baby's breath. Clean, classic and unforgettable."},
+  {img:7,  name:"Sunshine Yellow Roses",       cat:'Single flower', pop:true, desc:"Bright yellow roses in a gold-edged wrap with a big ribbon. A good mood you can hold."},
+  {img:2,  name:"Sunset Orange Roses",         cat:'Single flower', desc:"A solid wall of orange roses. If you want to be noticed, start here."},
+  {img:4,  name:"Dusty Mauve Roses",           cat:'Single flower', desc:"Mauve roses with a sprinkle of baby's breath and a black ribbon. Moody, pretty and a little dramatic."},
+  {img:6,  name:"Golden Hour Roses",           cat:'Single flower', desc:"Golden-orange roses and baby's breath in warm kraft paper. Like sunset, in a bouquet."},
+  {img:18, name:"Pink Carnation Cloud",        cat:'Single flower', desc:"Frilly pink carnations with baby's breath in blush paper. Soft, sweet and way cooler than people think."},
+
+  /* Arrangements */
+  {img:14, name:"Red Rose Basket",             cat:'Arrangements', desc:"A full basket of deep red roses with a big white ribbon. Classic, romantic and made to impress."},
+  {img:15, name:"Pink Spray Rose Basket",      cat:'Arrangements', desc:"A basket overflowing with tiny pink spray roses. Sweet, full and so easy to love."},
+  {img:16, name:"Red & White Rose Basket",     cat:'Arrangements', desc:"Red and white roses packed into a big wicker basket. Strong contrast, zero chill."},
+
+  /* Weddings */
+  {img:17, name:"Pearl & Lily Bridal Bouquet", cat:'Weddings', desc:"White roses, lilies and soft white blooms with a pearl-wrapped handle. Elegant and made for the big day."},
+  {img:20, name:"Baby's Breath Bridal Posy",   cat:'Weddings', desc:"White roses ringed with baby's breath and finished with sheer ribbons. Light, sweet and so photogenic."},
+  {img:21, name:"Ivory Rose Bridal Bouquet",   cat:'Weddings', desc:"A full cluster of ivory roses for the bride who wants it simple and stunning."}
 ];
 
-/* ===== flower drawings (SVG, generated) ===== */
+/*flower drawings (SVG, generated)*/
+
 const G = '#838F58';
 
 function flower(colors){
@@ -50,16 +81,27 @@ function bouquet(colors){
   </svg>`;
 }
 
-/* ===== build the page ===== */
+/* build the page */
 const fmt = n => CURRENCY + ' ' + n.toLocaleString('en-US');
+
+/* Telegram link that opens a chat with the shop and pre-fills a message about this bouquet */
+const tgLink = p =>
+  `https://t.me/${TELEGRAM_USERNAME}?text=` +
+  encodeURIComponent(`Hi! I'm interested in "${p.name}" (photo #${p.img}). Can you tell me the price?`);
+
+const planeIcon =
+  `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6a1 1 0 0 0-1.1-.2L2.9 10.5a1 1 0 0 0 .1 1.9l4.6 1.5 1.8 5.5a1 1 0 0 0 1.7.4l2.4-2.7 4.4 3.3a1 1 0 0 0 1.6-.6l3-15.6a1 1 0 0 0-.6-1.0zM9.2 13.3l9.1-5.6-7 6.9-.3 2.8-1.1-3.4z"/></svg>`;
 
 const card = p => `
   <article class="card">
     ${p.tag ? `<span class="badge${p.tag === 'XMAS' ? ' xmas' : ''}">${p.tag}</span>` : ''}
-    <div class="art">${bouquet(p.colors)}</div>
+    <div class="art"><img src="Photo/fiora-images/${p.img}.jpg" alt="${p.name}" width="720" height="900" loading="lazy"></div>
     <h3>${p.name}</h3>
     <p>${p.desc}</p>
-    <div class="price">${fmt(p.price)}</div>
+    ${p.price ? `<div class="price">${fmt(p.price)}</div>` : ''}
+    <a class="contact-btn" href="${tgLink(p)}" target="_blank" rel="noopener">
+      ${planeIcon}<span>${p.price ? 'Order on Telegram' : 'Contact for price'}</span>
+    </a>
   </article>`;
 
 document.getElementById('cluster').innerHTML =
@@ -67,8 +109,12 @@ document.getElementById('cluster').innerHTML =
   flower(['#EE8FA3', '#F9D1D9', '#FFF4F6']) +
   flower(['#FDE9ED', '#F4A9B8', '#FFFFFF']);
 
-document.getElementById('aboutArt').innerHTML = bouquet(['#F4A9B8', '#F9D1D9', '#FFFFFF']);
+document.getElementById('aboutArt').innerHTML =
+  '<img src="Photo/fiora-images/28.jpg" alt="Flower bouquet">';
 document.getElementById('popularGrid').innerHTML = products.filter(p => p.pop).map(card).join('');
+
+/* general Telegram link in the "Visit us" section */
+document.getElementById('tgContact').href = `https://t.me/${TELEGRAM_USERNAME}`;
 
 /* filter buttons */
 const cats = ['All', ...new Set(products.map(p => p.cat))];

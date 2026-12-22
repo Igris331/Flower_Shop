@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Christmas corner drawing (drawn once, reused in all 4 corners) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <path id="leaf" d="M0 0 C8 -13 28 -13 40 0 C28 13 8 13 0 0Z"/>
@@ -67,7 +69,7 @@
       </nav>
 
       <header class="hero" id="top">
-        <small>Merry Christmas! Fresh bouquets, made by hand</small>
+        <small>Merry Christmas! Fresh bouquets, made by hand. By me.</small>
 
         <h1 aria-label="Fiora Blossoms">
           Fi<svg class="o-flower" viewBox="0 0 100 100" aria-hidden="true">
@@ -86,7 +88,7 @@
           </svg>ra <i>Blossoms</i>
         </h1>
         <div class="cluster" id="cluster" aria-hidden="true"></div>
-        <p>Scan, browse, and pick your favourite. Tell us the name at the counter and we'll wrap it for you.</p>
+        <p>Scan, browse, and pick your favourite. Tell me the name at the counter, or message me on Telegram, and I'll wrap it for you.</p>
       </header>
     </div>
   </div>
@@ -94,14 +96,31 @@
   <div class="wrap">
     <section id="popular">
       <div class="head"><h2>Popular bouquets</h2></div>
+
+      <aside class="note" role="note">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="#F4A9B8">
+            <ellipse cx="50" cy="24" rx="14" ry="22"/>
+            <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(72 50 50)"/>
+            <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(144 50 50)"/>
+            <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(216 50 50)"/>
+            <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(288 50 50)"/>
+          </g>
+          <circle cx="50" cy="50" r="12" fill="#728359"/>
+        </svg>
+        <p><strong>A note about the photos</strong><br>
+        The pictures here are for inspiration. Every bouquet is handmade by me, so I can't promise a perfect match, but I'll get you a near-perfect one. Found one you love? Tap Contact on it and we'll sort out the details.</p>
+      </aside>
+
       <div class="grid" id="popularGrid"></div>
     </section>
 
     <section>
       <div class="about">
         <div>
-          <h2>About our flower shop</h2>
-          <p>We are a small team that loves flowers. Every bouquet is arranged fresh each morning, from simple single-stem bunches to wedding bouquets and gift arrangements.</p>
+          <h2>Made by me, start to finish</h2>
+          <p>Hi, I'm the one behind Fiora. There's no big team here: I pick, trim, arrange and wrap every single bouquet myself, from simple rose bunches to wedding bouquets and Christmas baskets.</p>
+          <p>I'm young, I'm determined, and I'm building this shop one bouquet at a time, so I put everything I've got into yours.</p>
         </div>
         <div class="art" id="aboutArt" aria-hidden="true"></div>
       </div>
@@ -109,7 +128,7 @@
 
     <section id="flowers">
       <div class="head">
-        <h2>Our flowers and prices</h2>
+        <h2>Our flowers</h2>
         <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
       </div>
       <div class="grid" id="grid"></div>
@@ -118,7 +137,12 @@
     <section id="visit">
       <div class="contact">
         <div><h3>Visit us</h3><p>Abo Mekanisa</p></div>
-        <div><h3>Call or text</h3><p>+251 901 143 520</p><p>+251 911 100 020</p></div>
+        <div>
+          <h3>Call or text</h3>
+          <p>+251 901 143 520</p>
+          <p>+251 911 100 020</p>
+          <p><a id="tgContact" href="#" target="_blank" rel="noopener">Message on Telegram</a></p>
+        </div>
         <div><h3>Opening hours</h3><p>Mon to Sat, 8:00 to 19:00</p></div>
       </div>
     </section>
