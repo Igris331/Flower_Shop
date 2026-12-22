@@ -4,9 +4,10 @@
     --strawberry-pale:#FFF6F8;
     --matcha:#728359;
     --matcha-dark:#606F49;
+    --xmas-red:#D6455D;
     --serif:'Fraunces',Georgia,serif;
     --sans:'DM Sans',system-ui,sans-serif;
-    --script: 'Oleo Script Swash Caps', 'Frawunces', Georgia, serif;
+    --script:'Oleo Script Swash Caps','Fraunces',Georgia,serif;
 }
 
 * {
@@ -19,6 +20,8 @@ html {
 }
 
 body{
+    position:relative;
+    overflow-x:hidden;
     background:var(--strawberry);
     color:var(--matcha-dark);
     font-family:var(--sans);
@@ -31,7 +34,8 @@ a{
 }
 
 :focus-visible{
-    outline:2px solid var(--matcha);outline-offset:3px
+    outline:2px solid var(--matcha);
+    outline-offset:3px
 }
 
 .wrap {
@@ -45,19 +49,15 @@ nav {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 0;
-
-    
-    background: var(--strawberry);
-    border-radius: 99px;
-    padding: 12px 26px;
+    background:var(--strawberry);
+    border-radius:99px;
+    padding:12px 26px;
 }
 
 .logo{
     font-family:var(--serif);
     font-style:normal;
     font-size:1.7rem;
-    
 }
 
 nav ul{
@@ -70,73 +70,65 @@ nav ul{
 
 nav a{
     text-decoration:none
-
 }
 nav a:hover{
     text-decoration:underline;
     text-underline-offset:4px
 }
 
-/*the flower in Fiora*/
+/* the flower in Fiora */
 .o-flower {
-    width: .78em;
-    height: .78em;
-    vertical-align: -.02em;
-    margin: 0 .02em;
+    width:.78em;
+    height:.78em;
+    vertical-align:-.02em;
+    margin:0 .02em;
 }
-
 
 /* hero */
 .hero-bg{
-    position: relative;
-    isolation: isolate;
-    padding: 20px 0 110px;
+    position:relative;
+    isolation:isolate;
+    padding:44px 0 110px;      /* extra top space for the string lights */
 }
 
 .hero-bg::before{
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-linear-gradient(
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:repeating-linear-gradient(
         90deg,
         #FFD3DE 0 44px,
         #7FA35C 44px 98px
     );
-
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
-
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);
 }
 
 .hero{
-    background: var(--strawberry);
-    border-radius: 34px;
-    margin: 26px 0 0;
-    padding: 40px 22px 60px;
+    background:var(--strawberry);
+    border-radius:34px;
+    margin:26px 0 0;
+    padding:40px 22px 60px;
     text-align:center;
 }
 
 .hero small{
     display:block;
-    font-size:.9rem;
     margin-bottom:6px;
-
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.1rem;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.1rem;
 }
 
 .hero h1{
     font-family:var(--serif);
-    font-weight:500;
     color:var(--matcha);
     font-size:clamp(3.4rem,13vw,8.5rem);
     line-height:.95;
     letter-spacing:-.02em;
-
-    font-style: normal;
-    font-weight: 700;
+    font-style:normal;
+    font-weight:700;
 }
 
 .hero h1 i{
@@ -160,7 +152,8 @@ nav a:hover{
     z-index:2
 }
 
-.cluster svg:nth-child(1),.cluster svg:nth-child(3){
+.cluster svg:nth-child(1),
+.cluster svg:nth-child(3){
     width:min(34vw,190px)
 }
 
@@ -168,8 +161,6 @@ nav a:hover{
     max-width:420px;
     margin:26px auto 0
 }
-
-/* sections */
 
 section{
     padding:56px 0
@@ -192,7 +183,6 @@ h2{
 }
 
 /* filter buttons */
-
 .chips{
     display:flex;
     gap:8px;
@@ -252,6 +242,10 @@ h2{
     font-weight:600;
     padding:3px 11px;
     border-radius:99px;
+}
+
+.badge.xmas{
+    background:var(--xmas-red);
 }
 
 .card h3{
@@ -315,10 +309,12 @@ h2{
 }
 
 footer{
+    position:relative;
+    overflow:hidden;
     background:var(--strawberry-light);
     color:var(--matcha);
     text-align:center;
-    padding:28px 22px;
+    padding:46px 22px;
     font-family:var(--serif);
     font-style:italic;
     font-size:1.3rem;
@@ -330,4 +326,101 @@ footer{
     .cluster svg:nth-child(1){animation-delay:.15s}
     .cluster svg:nth-child(3){animation-delay:.3s}
     @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+
+
+/* =========================================================
+   CHRISTMAS
+   ========================================================= */
+
+/* ---- corner decorations ---- */
+.corner{
+    position:absolute;
+    width:clamp(80px,15vw,210px);
+    height:auto;
+    pointer-events:none;
+    z-index:7;
+}
+.corner.tl{ top:0;    left:0; }
+.corner.tr{ top:0;    right:0; transform:scaleX(-1); }
+.corner.bl{ bottom:0; left:0;  transform:scaleY(-1);  width:clamp(70px,11vw,140px); }
+.corner.br{ bottom:0; right:0; transform:scale(-1,-1); width:clamp(70px,11vw,140px); }
+
+/* ---- string lights ---- */
+.lights{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:34px;
+    display:flex;
+    justify-content:space-around;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:8;
+}
+.lights::before{                       /* the wire */
+    content:"";
+    position:absolute;
+    top:4px; left:0; right:0;
+    height:2px;
+    background:#5E6B2A;
+    opacity:.7;
+}
+.lights i{
+    position:relative;
+    top:5px;
+    width:11px;
+    height:16px;
+    border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;
+    background:var(--c);
+    box-shadow:0 0 10px 2px var(--c);
+    animation:twinkle 1.8s ease-in-out infinite;
+}
+.lights i:nth-child(even){ top:11px; }
+.lights i::before{                     /* bulb cap */
+    content:"";
+    position:absolute;
+    top:-4px; left:3px;
+    width:5px; height:5px;
+    background:#5E6B2A;
+    border-radius:1px;
+}
+@keyframes twinkle{
+    0%,100%{ opacity:1; }
+    50%    { opacity:.3; }
+}
+
+/* ---- falling snow (never stops) ---- */
+.snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:9999;
+}
+.snow i{
+    position:absolute;
+    top:0;
+    width:var(--size);
+    height:var(--size);
+    border-radius:50%;
+    background:#fff;
+    opacity:var(--op);
+    box-shadow:0 0 0 1px rgba(114,131,89,.28), 0 0 6px rgba(255,255,255,.9);
+    animation:snowfall var(--dur) linear infinite;
+    will-change:transform;
+}
+.snow i.pink{
+    background:#FFE3EA;
+    box-shadow:0 0 0 1px rgba(214,69,93,.22), 0 0 6px rgba(255,255,255,.8);
+}
+@keyframes snowfall{
+    0%  { transform:translate3d(0,-12vh,0); }
+    50% { transform:translate3d(calc(var(--drift) * -.6),50vh,0); }
+    100%{ transform:translate3d(var(--drift),112vh,0); }
+}
+
+/* people who turn on "reduce motion" in their device get a calm page */
+@media(prefers-reduced-motion:reduce){
+    .snow{ display:none; }
+    .lights i{ animation:none; }
 }
